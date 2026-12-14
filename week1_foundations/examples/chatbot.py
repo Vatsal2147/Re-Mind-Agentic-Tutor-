@@ -36,7 +36,7 @@ def clear_history():
 
 #UI part (streamlit)
 
-st.title("Putin Code with saved history")
+st.title("Putin code (Claude Code ripoff) with saved history")
 st.caption(f"Every chat is stored in {DATA_FILE}, you can open it while you chat ")
 
 if "question_count" not in st.session_state:
