@@ -21,6 +21,7 @@ class BernoulliBandit:
         return 1.0 if self.rng.random() < self.probs[arm] else 0.0
 
 
+
 class EpsilonGreedy:
     def __init__(self, k, epsilon=0.1, seed=None):
         self.counts, self.values = [0] * k, [0.0] * k
@@ -35,6 +36,15 @@ class EpsilonGreedy:
         self.counts[arm] += 1
         self.values[arm] += (r - self.values[arm]) / self.counts[arm]   # running mean
 
+class DecayingEpsilonGreedy(EpsilonGreedy):
+    def __init__(self, k, seed=None):
+        super().__init__(k, epsilon=1.0, seed=seed)
+        self.t = 0
+
+    def select(self):
+        self.t += 1
+        self.epsilon = 1 / math.sqrt(self.t)   
+        return super().select()
 
 class UCB1(EpsilonGreedy):
     def __init__(self, k, c=2.0, seed=None):
