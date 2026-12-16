@@ -10,9 +10,10 @@ from datetime import datetime, timedelta
 from google import genai
 from google.genai import types
 import streamlit as st
+from streamlit_autorefresh import st_autorefresh
 
 DATA_FILE = "timebot_memory.json"
-QUIZ_AFTER_MINUTES = 10
+QUIZ_AFTER_MINUTES = 1
 
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
@@ -28,7 +29,7 @@ def load():
         return {"items":[]}
     
 def to_gemini(msg):
-    return [types.Content(role = "user" if m["role"]=="user" else "model", parts = types.Part.from_text(text = m["content"])) for m in msg]
+    return [types.Content(role = "user" if m["role"]=="user" else "model", parts = [types.Part.from_text(text = m["content"])]) for m in msg]
 
 def save(data):
     with open(DATA_FILE, "w") as f:
@@ -53,6 +54,7 @@ def due_items(data, now=None):
     return result
 
 st.title("Timebot")
+st_autorefresh(interval=10000, key="timer")
 st.session_state.setdefault("messages", [])
 if "data" not in st.session_state:
     st.session_state.data = load()
@@ -77,7 +79,8 @@ if user:= st.chat_input():
     st.session_state.messages.append({"role":"user", "content": user})
     st.chat_message("user").markdown(user)
     
-    resp = client.models.generate_content(model = MODEL, contents = to_gemini(st.session_state.messages))
+    with st.spinner("Cosmopolitizing..."):
+        resp = client.models.generate_content(model = MODEL, contents = to_gemini(st.session_state.messages))
     st.session_state.messages.append({"role": "assistant", "content" : resp.text})
     st.chat_message("assistant").markdown(resp.text)
     
