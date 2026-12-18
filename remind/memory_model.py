@@ -23,7 +23,7 @@ GRADE_NAMES = {FORGOT: "forgot", HARD: "hard", EASY: "easy"}
 
 def recall_probability(days_since_review: float, stability: float) -> float:
     """Probability of remembering an item `days_since_review` days later."""
-    return 0.9 ** (days_since_review / stability)
+    return 0.9 ** (days_since_review / stability) #(0.9)^t/S
 
 
 def retention_area(gap: float, stability: float) -> float:

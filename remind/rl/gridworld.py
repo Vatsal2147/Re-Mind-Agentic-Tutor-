@@ -14,7 +14,7 @@ ACTION_NAMES = ["^", "v", "<", ">"]
 
 
 class GridWorld:
-    def __init__(self, layout=LAYOUT, step_cost=-0.1, max_steps=50):
+    def __init__(self, layout=LAYOUT, step_cost=0, max_steps=50):
         self.grid = [list(r) for r in layout]
         self.h, self.w = len(self.grid), len(self.grid[0])
         self.step_cost, self.max_steps = step_cost, max_steps
@@ -45,6 +45,8 @@ class GridWorld:
         if cell == "X":
             return self._sid(), -5.0, True, {}
         return self._sid(), self.step_cost, self.t >= self.max_steps, {}
+    
+    
 
     def render_policy(self, q):
         rows = []
