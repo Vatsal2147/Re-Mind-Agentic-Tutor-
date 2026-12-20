@@ -13,7 +13,7 @@ from .env import GAPS, N_ACTIONS, N_STATES, reward, state_id
 from .rl.qlearning import QLearningAgent
 from . import prompts
 
-DAY_SECONDS = float(os.getenv("REMIND_DAY_SECONDS", 86400))  # set to 60 for demos!
+DAY_SECONDS = float(os.getenv("REMIND_DAY_SECONDS", 60))  # set to 60 for demos!
 
 
 class Tutor:
