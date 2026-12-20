@@ -19,13 +19,24 @@ class QLearningAgent:
         return self.rng.choice([a for a, v in enumerate(row) if v==best]) #if there are equal Q values we randomly select one of them
     
     def update(self, s, a, r, s_next, done):
-        if done:
+        if done:  #done matlab it is on the last step, so there is NO next state, so NO Q(s',a')
             target = r
         else:
             r + self.gamma*max(self.q[s_next])
         self.q[s][a] = self.q[s][a] + self.alpha*(target-self.q[s][a])
     
+    
+    
     def decay(self):
-        self.epsilon 
-            
+        self.epsilon = max(self.epsilon_min, self.epsilon*self.epsilon_decay)
+        
+    def save(self, path): #to save q table on disk so we can save our training  
+        with open(path, "w") as f:
+            json.dump({"q":self.q, "epsilon":self.epsilon}, f, indent =1)
+    
+    @classmethod
+    def load(cls, path, **kw):
+        with open(path) as f:
+            data = json.load(f)
+                
         
