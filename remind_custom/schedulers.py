@@ -18,6 +18,7 @@ def leitner_plus(streak,grade):
     else:
         return min(streak, len(GAPS)-1)
     
+    #call this function from_agent(agent) python executes this directly and returns policy fucntion that takes in two arguments policy(p1, p2)
 def from_agent(agent):
     def policy(streak, grade):
         s = state_id(streak, grade)
