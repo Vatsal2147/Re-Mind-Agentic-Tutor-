@@ -34,9 +34,35 @@ class QLearningAgent:
         with open(path, "w") as f:
             json.dump({"q":self.q, "epsilon":self.epsilon}, f, indent =1)
     
-    @classmethod
+    @classmethod #creating agents for whenever we run the program again because agents cant be stored on the disk so we just feed the new agent the q table and epsilon
     def load(cls, path, **kw):
         with open(path) as f:
             data = json.load(f)
-                
+    
+        n_states = len(data["q"])
+        n_actions = len(data["q"][0])
         
+        agent = cls(n_states, n_actions, **kw)
+        
+        agent.q = data["q"]
+        agent.epsilon() = kw.get("epsilon", data["epsilon"])
+        
+        return agent
+    
+def train(env, agent, episodes = 20000, log_every = 0):
+    reward = []
+    for i in range(episodes):
+        s = env.reset()
+        done = False
+        total = 0.0
+        while not done:
+            a = agent.act(s)
+            s2, r, done,_ = env.step(a)
+            agent.update(s,a,r,s2,done)
+            s, total = s, total+r 
+        agent.decay()
+        reward.append(total)
+        if log_every and (i+1)% log_every == 0:
+            avg = sum(reward[-log_every:])/log_every
+            print(f"episode {i+1:>6} avg return {avg:7.2f} epsilon {agent.epsilon:.3f}")
+    return reward
