@@ -14,14 +14,14 @@ def state_id(streak,grade):
 def reward(mode, gap, grade, review_cost = 1.0, fail_weight = 2.0):
     recalled = grade != FORGOT
     
-    if mode == "reward_mode":
+    if mode == "proven_days":
         if recalled:
             reward = gap - review_cost
         else:
-            reward = -2 * gap - review_cost
+            reward = -fail_weight * gap - review_cost
     elif mode == "correct_count":
         if recalled:
-            reward = gap
+            reward = 1.0
         else:
             reward = 0.0
             
@@ -29,6 +29,8 @@ def reward(mode, gap, grade, review_cost = 1.0, fail_weight = 2.0):
         reward = gap
     else:
         raise ValueError("Unknown reward mode")
+    
+    return reward
     
         
 class SpacedRepetitionEnv:

@@ -13,7 +13,7 @@ class QLearningAgent:
             
     def act(self, s,greedy=False):
         if not greedy and self.rng.random() < self.epsilon:
-            return self.rng.randrage(self.N_ACTIONS)
+            return self.rng.randrange(self.N_ACTIONS)
         row = self.q[s]
         best = max(row)
         return self.rng.choice([a for a, v in enumerate(row) if v==best]) #if there are equal Q values we randomly select one of them
@@ -22,7 +22,7 @@ class QLearningAgent:
         if done:  #done matlab it is on the last step, so there is NO next state, so NO Q(s',a')
             target = r
         else:
-            r + self.gamma*max(self.q[s_next])
+            target = r + self.gamma*max(self.q[s_next])
         self.q[s][a] = self.q[s][a] + self.alpha*(target-self.q[s][a])
     
     
@@ -45,7 +45,7 @@ class QLearningAgent:
         agent = cls(n_states, n_actions, **kw)
         
         agent.q = data["q"]
-        agent.epsilon() = kw.get("epsilon", data["epsilon"])
+        agent.epsilon = kw.get("epsilon", data["epsilon"])
         
         return agent
     
@@ -59,7 +59,7 @@ def train(env, agent, episodes = 20000, log_every = 0):
             a = agent.act(s)
             s2, r, done,_ = env.step(a)
             agent.update(s,a,r,s2,done)
-            s, total = s, total+r 
+            s, total = s2, total+r 
         agent.decay()
         reward.append(total)
         if log_every and (i+1)% log_every == 0:

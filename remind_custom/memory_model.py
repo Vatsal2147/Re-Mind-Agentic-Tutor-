@@ -1,7 +1,7 @@
 import math
 import random
 
-FORGOT, EASY, HARD = 0,1,2
+FORGOT, HARD, EASY = 0,1,2
 MIN_STABILITY = 0.2
 MAX_STABILITY = 365
 
@@ -35,7 +35,7 @@ class SimulatedStudent:
         else:
             felt_hard = self.rng.random() < (1-p) + 0.1
             grade = HARD if felt_hard else EASY
-        self.stability = update_stability(self.stability, self.difficulty, p, forgot )
+        self.stability = update_stability(self.stability, self.difficulty, p, not forgot )
         return grade, p
     
 def retention_area(gap ,stability):
