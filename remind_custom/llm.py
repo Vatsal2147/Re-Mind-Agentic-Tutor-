@@ -12,7 +12,7 @@ class LLM:
     def __init__(self, model = DEFAULT_MODEL, api_key = None):
             self.model = model
             key = api_key or os.getenv("GEMINI_API_KEY")
-            self.offline = False if api_key else True
+            self.offline = False if key else True
             if not self.offline:
                 from google import genai
                 self.client = genai.Client(api_key = key)
@@ -31,10 +31,11 @@ class LLM:
             content = types.Content(role = role, parts = parts)
             contents.append(content)
         
-            config = types.GenerateContentConfig(system_instruction=system) if system else None  
+        config = types.GenerateContentConfig(system_instruction=system) if system else None  
     
-            response = self.client.models.generate_content(model = self.model, contents = contents, config = config)
-            return response.text
+        response = self.client.models.generate_content(model = self.model, contents = contents, config = config)
+        return response.text
+    
     def json(self, prompt, fallback):
         if self.offline:
             return fallback
