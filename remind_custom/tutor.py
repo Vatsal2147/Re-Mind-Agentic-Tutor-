@@ -5,6 +5,7 @@ import time
 import prompts
 import qlearning
 import env
+from memory_model import FORGOT, HARD, EASY 
 
 
 DAY_SECONDS = float(os.getenv("REMIND_DAY_SECONDS", 60))
@@ -21,7 +22,12 @@ class Tutor:
         
         if self.q_path and os.path.exists(self.q_path):
             self.agent = qlearning.QLearningAgent.load(self.q_path, epsilon=0.05)
-            
+        else:
+            self.agent = qlearning.QLearningAgent(
+            env.N_STATES,
+            env.N_ACTIONS,
+            epsilon=0.1
+    )   
     
     def _load(self):
         if not os.path.exists(self.store_path):
@@ -75,12 +81,59 @@ class Tutor:
     
     def make_quiz(self, item):
         if self.llm.offline:
-            return f"You are currently in offline mode: What do you remember about {item["topic"]}?"
+            return f"You are currently in offline mode: What do you remember about {item['topic']}?"
         prompt = prompts.QUIZ.format(topic = item["topic"], fact = item["fact"])
-            
+        messages = [{"role":"user", "content": prompt}]
+        return self.llm.chat(messages)
     
+    def grade_and_learn(self, item, question, answer, now=None):
+        now = time.time() if now  is None else now
+        prompt = prompts.GRADE.format(fact = item["fact"], question = question, answer = answer)
+        response = self.llm.json(prompt, fallback = None )
+        if not isinstance(info, dict):
+            info = {
+            "topic": question[:40],
+            "fact": answer[:200]
+             }
+    
+        grade = response.get("grade")
         
+        if type(grade) is not int or grade not in (FORGOT, HARD,  EASY):
+            return None
+        #grade can be very mistructured
         
+        elapsed_days = (now-item["last_review"])/DAY_SECONDS
+        
+        s = env.state_id(item["streak"], item["last_grade"])
+        a = item["gap_action"]
+
+        r = env.reward("proven_days", elapsed_days, grade)
+        
+        if grade != FORGOT:
+            item["streak"]+=1
+        else:
+            item["streak"] = 0
+            
+        item["last_grade"] = grade
+        item["last_review"] = now
+        
+        item["history"].append({
+        "t": now,
+        "grade": grade,
+        "reward": round(r, 2),
+        "gap_days": round(elapsed_days, 2)
+            })
+        
+        s_next = env.state_id(item["streak"], item["last_grade"])
+        
+        if self.learn_online and self.scheduler == "rl":
+            self.agent.update(s, a, r, s_next, done=False) #updates the q table in the RAM
+                 
+        gap = self.choose_gap(item)
+        self.save()
+        return grade, response.get("feedback", ""), r, gap
+    
+    
         
         
        
