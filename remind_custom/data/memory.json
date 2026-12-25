@@ -1,0 +1,225 @@
+[
+  {
+    "topic": "Canis lupus familiaris",
+    "fact": "The domestic dog (Canis lupus familiaris) is a subspecies of the gray wolf belonging to the family Canidae. It is a highly social, adaptable carnivore defined by its evolutionary history of domestication, selective breeding for diverse physical traits, and a unique cognitive ability to form complex social bonds with humans through non-verbal communication and oxytocin-mediated attachment.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219887.5958893,
+    "history": [
+      {
+        "t": 1798215910.3292148,
+        "grade": 0,
+        "reward": -23.28,
+        "gap_days": 11.14
+      },
+      {
+        "t": 1798216034.6007054,
+        "grade": 0,
+        "reward": -5.14,
+        "gap_days": 2.07
+      },
+      {
+        "t": 1798216599.7303317,
+        "grade": 0,
+        "reward": -19.84,
+        "gap_days": 9.42
+      },
+      {
+        "t": 1798216613.3581407,
+        "grade": 0,
+        "reward": -1.45,
+        "gap_days": 0.23
+      },
+      {
+        "t": 1798216718.6914861,
+        "grade": 0,
+        "reward": -4.51,
+        "gap_days": 1.76
+      },
+      {
+        "t": 1798216988.8558185,
+        "grade": 0,
+        "reward": -10.01,
+        "gap_days": 4.5
+      },
+      {
+        "t": 1798219596.318551,
+        "grade": 0,
+        "reward": -87.92,
+        "gap_days": 43.46
+      },
+      {
+        "t": 1798219887.5958893,
+        "grade": 0,
+        "reward": -10.71,
+        "gap_days": 4.85
+      }
+    ],
+    "gap_action": 1,
+    "next_due": 1798220008.5953877
+  },
+  {
+    "topic": "Biological and Evolutionary Profile of Felis catus",
+    "fact": "A cat (Felis catus) is an obligate carnivore and specialized predator that descended from the wildcat Felis lybica. They are characterized by unique biological adaptations for hunting, such as retractable claws, a righting reflex, and a tapetum lucidum for low-light vision, and they entered a self-domesticated symbiotic relationship with humans approximately 10,000 years ago.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219891.3892646,
+    "history": [
+      {
+        "t": 1798216635.0763407,
+        "grade": 0,
+        "reward": -42.02,
+        "gap_days": 20.51
+      },
+      {
+        "t": 1798216728.4279385,
+        "grade": 0,
+        "reward": -4.11,
+        "gap_days": 1.56
+      },
+      {
+        "t": 1798217012.0444562,
+        "grade": 0,
+        "reward": -10.45,
+        "gap_days": 4.73
+      },
+      {
+        "t": 1798219603.5117764,
+        "grade": 0,
+        "reward": -87.38,
+        "gap_days": 43.19
+      },
+      {
+        "t": 1798219891.3892646,
+        "grade": 0,
+        "reward": -10.6,
+        "gap_days": 4.8
+      }
+    ],
+    "gap_action": 1,
+    "next_due": 1798220013.1722903
+  },
+  {
+    "topic": "Evolution of Telephony: Analog vs. Digital",
+    "fact": "A traditional phone functions as a transducer that converts sound waves into electrical signals for transmission, while a smartphone operates as a general-purpose computer that converts sound into digital data packets, which are transmitted via networks and reconstructed by a processor.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219882.136722,
+    "history": [
+      {
+        "t": 1798216582.9861162,
+        "grade": 0,
+        "reward": -22.99,
+        "gap_days": 10.99
+      },
+      {
+        "t": 1798216704.9791942,
+        "grade": 0,
+        "reward": -5.07,
+        "gap_days": 2.03
+      },
+      {
+        "t": 1798216976.20204,
+        "grade": 0,
+        "reward": -10.04,
+        "gap_days": 4.52
+      },
+      {
+        "t": 1798219587.4025831,
+        "grade": 0,
+        "reward": -88.04,
+        "gap_days": 43.52
+      },
+      {
+        "t": 1798219882.136722,
+        "grade": 0,
+        "reward": -10.82,
+        "gap_days": 4.91
+      }
+    ],
+    "gap_action": 1,
+    "next_due": 1798220002.7888613
+  },
+  {
+    "topic": "The Historical Significance of Napoleon Bonaparte",
+    "fact": "Napoleon Bonaparte acted as a catalyst for the modernization of Europe by dismantling feudal structures and spreading revolutionary ideals such as meritocracy and religious freedom through the Napoleonic Code of 1804. He remains a historical paradox, functioning as an authoritarian ruler who unintentionally promoted nationalism and democratic administrative systems across the continent.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219935.0333815,
+    "history": [
+      {
+        "t": 1798217024.1409845,
+        "grade": 0,
+        "reward": -10.2,
+        "gap_days": 4.6
+      },
+      {
+        "t": 1798219790.0937488,
+        "grade": 0,
+        "reward": -93.2,
+        "gap_days": 46.1
+      },
+      {
+        "t": 1798219774.9355178,
+        "grade": 0,
+        "reward": -0.49,
+        "gap_days": -0.25
+      },
+      {
+        "t": 1798219935.0333815,
+        "grade": 0,
+        "reward": -6.34,
+        "gap_days": 2.67
+      }
+    ],
+    "gap_action": 1,
+    "next_due": 1798220056.2731452
+  },
+  {
+    "topic": "Capillary Action in Porous Media",
+    "fact": "Capillary action is the movement of a liquid through narrow spaces, such as fibers in a towel, driven by the adhesion of water molecules to the material's surface and their cohesion to each other. This process allows a porous medium to wick liquid away from a surface, with the effectiveness of the absorption determined by the material's surface area and structural porosity.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219876.134054,
+    "history": [
+      {
+        "t": 1798219876.134054,
+        "grade": 0,
+        "reward": -95.67,
+        "gap_days": 47.34
+      }
+    ],
+    "gap_action": 1,
+    "next_due": 1798219997.3359127
+  },
+  {
+    "topic": "The Three Dimensions of Chair Design",
+    "fact": "A chair is defined by three dimensions: the functional (a tool designed to support the human body in a seated position to reduce fatigue), the mechanical (a load-bearing structure that maintains equilibrium by distributing weight through a stable base), and the ergonomic (the design of the seat and backrest to accommodate human anatomy, specifically supporting the pelvis and maintaining the lumbar curve).",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219903.4384954,
+    "history": [],
+    "gap_action": 1,
+    "next_due": 1798220023.438509
+  },
+  {
+    "topic": "Functional Design of Furniture",
+    "fact": "Furniture items like tables and chairs function as a user-interface system where chairs are designed for human support to reduce gravity-related strain, and tables are designed for horizontal surface utility to elevate task-related objects to a human's optimal reach and visibility height.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219907.815306,
+    "history": [],
+    "gap_action": 1,
+    "next_due": 1798220027.8153164
+  },
+  {
+    "topic": "The Functional Purpose of Television",
+    "fact": "A television is a sensory tool that functions by converting electronic signals, typically received as digital data, into visual images and sound; it achieves this through a processor that decodes input into instructions for pixels and speakers, acting as a communal anchor for shared attention and remote experience.",
+    "streak": 0,
+    "last_grade": 0,
+    "last_review": 1798219914.4837465,
+    "history": [],
+    "gap_action": 1,
+    "next_due": 1798220034.483762
+  }
+]

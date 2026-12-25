@@ -4,6 +4,7 @@ import random
 FORGOT, HARD, EASY = 0,1,2
 MIN_STABILITY = 0.2
 MAX_STABILITY = 365
+GRADE_NAMES = ["Forgot", "Hard", "Easy"]
 
 def recall_prob(elapsed_time:float, stability: float) -> float:
     """Probablity of remembering an item since the last review"""

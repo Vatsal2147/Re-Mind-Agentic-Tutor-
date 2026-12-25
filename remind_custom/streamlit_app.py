@@ -2,11 +2,12 @@ import os
 import time
 import streamlit as st
 import prompts
-
+from streamlit_autorefresh import st_autorefresh
 from llm import LLM
 from tutor import Tutor, DAY_SECONDS
 from env import GAPS
 from memory_model import GRADE_NAMES
+from dashboard import render_dashboard
 
 st.set_page_config(
     page_title="Re-Mind 2.0",
@@ -14,8 +15,15 @@ st.set_page_config(
     layout="wide"
 )
 
+# st_autorefresh(interval=5000, key="revision_timer")
+
 with st.sidebar:
     st.title("Re-Mind 2.0")
+    page = st.radio(
+    "Navigation",
+    ["Chat", "Analytics"],
+    label_visibility="collapsed"
+)
 
     mode = st.radio(
         "Teaching mode",
@@ -24,7 +32,7 @@ with st.sidebar:
 
     sched = st.radio(
         "Revision scheduler",
-        ["RL Agent", "Leitner"]
+        ["rl", "leitner"]
     )
 
     st.caption(f"Demo: 1 day = {DAY_SECONDS:g} seconds")
@@ -46,6 +54,9 @@ st.session_state.setdefault("quiz", None)
 
 tutor = st.session_state.tutor
 llm = tutor.llm
+if page == "Analytics":
+    render_dashboard(tutor)
+    st.stop()
 
 st.title("Re-Mind")
 st.caption("Your adaptive AI learning companion")
@@ -82,23 +93,27 @@ placeholder = (
 )
 
 if user := st.chat_input(placeholder):
-
     st.session_state.messages.append({
         "role": "user",
         "content": user
     })
-    
+
+    with st.chat_message("user"):
+        st.markdown(user)
+
     if st.session_state.quiz is not None:
         quiz = st.session_state.quiz
 
-        result = tutor.grade_and_learn(
-            quiz["item"],
-            quiz["question"],
-            user
-        )
+        # SPINNER 1: Quiz assessment
+        with st.spinner("Triangulating..."):
+            result = tutor.grade_and_learn(
+                quiz["item"],
+                quiz["question"],
+                user
+            )
 
         if result is None:
-            reply = "Assessment failed. Please try answering again."
+            reply = "Assessment failed. Please try again."
         else:
             grade, feedback, reward, gap = result
 
@@ -110,28 +125,23 @@ if user := st.chat_input(placeholder):
             )
 
             st.session_state.quiz = None
-            
+
     else:
         system = (
-            prompts.DIRECT
-            if mode == "Direct"
+            prompts.DIRECT if mode == "Direct"
             else prompts.SOCRATIC
         )
 
-        reply = llm.chat(
-            st.session_state.messages[-12:],
-            system=system
-        )
-
-        if not llm.offline:
-            item = tutor.remember(user, reply)
-
-            gap = GAPS[item["gap_action"]]
-
-            reply += (
-                f"\n\n**Saved concept:** {item['topic']}"
-                f"\n\n**Next revision:** {gap} days"
+        # SPINNER 2: Normal conversation
+        with st.spinner("Triangulating..."):
+            reply = llm.chat(
+                st.session_state.messages[-12:],
+                system=system
             )
+
+            if not llm.offline:
+                tutor.remember(user, reply)
+
     st.session_state.messages.append({
         "role": "assistant",
         "content": reply

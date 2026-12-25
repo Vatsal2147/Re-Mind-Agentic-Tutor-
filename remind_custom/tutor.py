@@ -66,6 +66,11 @@ class Tutor:
     def remember(self, question, answer):
         prompt = prompts.EXTRACT.format(question = question, answer = answer)
         info = self.llm.json(prompt, fallback={"topic":question[:40], "fact":answer[:200]})
+        if not isinstance(info, dict):
+            info = {
+        "topic": question[:40],
+        "fact": answer[:200]
+        }
         item = {
             "topic":info.get("topic", question[:40]),
             "fact": info.get("fact", answer[:200]),
@@ -90,11 +95,8 @@ class Tutor:
         now = time.time() if now  is None else now
         prompt = prompts.GRADE.format(fact = item["fact"], question = question, answer = answer)
         response = self.llm.json(prompt, fallback = None )
-        if not isinstance(info, dict):
-            info = {
-            "topic": question[:40],
-            "fact": answer[:200]
-             }
+        if not isinstance(response, dict):
+            return None
     
         grade = response.get("grade")
         
