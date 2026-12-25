@@ -8,12 +8,15 @@ from tutor import Tutor, DAY_SECONDS
 from env import GAPS
 from memory_model import GRADE_NAMES
 from dashboard import render_dashboard
+from ui import apply_theme
 
 st.set_page_config(
     page_title="Re-Mind 2.0",
     page_icon="🧠",
     layout="wide"
 )
+
+apply_theme()
 
 # st_autorefresh(interval=5000, key="revision_timer")
 

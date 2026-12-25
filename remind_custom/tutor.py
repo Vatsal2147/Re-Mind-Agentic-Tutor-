@@ -8,7 +8,7 @@ import env
 from memory_model import FORGOT, HARD, EASY 
 
 
-DAY_SECONDS = float(os.getenv("REMIND_DAY_SECONDS", 60))
+DAY_SECONDS = float(os.getenv("REMIND_DAY_SECONDS", 86400))
 
 
 class Tutor:
