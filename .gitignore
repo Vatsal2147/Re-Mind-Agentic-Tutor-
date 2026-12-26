@@ -1,13 +1,30 @@
+
+# API keys and secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environments
 venv/
 .venv/
+
+# Python cache
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
-# personal chat logs / memories created while running the bots
+
+# Personal chat logs and learning data
 chat_history.json
 context_history.json
 timebot_memory.json
-data/memory.json
-# mentor-only reference solutions (push to a private branch or release after deadlines)
+data/
+
+# Training experiment results
+results/
+
+# Windows metadata
+*Zone.Identifier
+
+# Mentor-only reference solutions
 mentor_solutions/

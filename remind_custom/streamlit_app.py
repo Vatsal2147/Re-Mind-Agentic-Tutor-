@@ -22,7 +22,7 @@ apply_theme()
 # st_autorefresh(interval=5000, key="revision_timer")
 
 with st.sidebar:
-    st.title("Re-Mind 2.0")
+    st.title("yaadHai?")
     page = st.radio(
     "Navigation",
     ["Chat", "Analytics"],
@@ -57,15 +57,17 @@ if st.session_state.get("show_playground", False):
     render_playground()
     st.stop()
     
-if "tutor" not in st.session_state:
-    os.makedirs("data", exist_ok=True)
 
+if "tutor" not in st.session_state:
     st.session_state.tutor = Tutor(
         LLM(),
-        store_path="data/memory.json",
-        q_path="data/q_table.json",
-        scheduler=sched
+        store_path=None,
+        q_path=None,
+        pretrained_path="q_table.json",
+        scheduler=sched,
+        learn_online=True
     )
+
 
 st.session_state.tutor.scheduler = sched
 
@@ -78,7 +80,7 @@ if page == "Analytics":
     render_dashboard(tutor)
     st.stop()
 
-st.title("Re-Mind")
+st.title("yaadHai?")
 st.caption("Your adaptive AI learning companion")
 
 if llm.offline:
