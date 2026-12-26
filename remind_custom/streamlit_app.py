@@ -58,15 +58,20 @@ if st.session_state.get("show_playground", False):
     st.stop()
     
 
+
 if "tutor" not in st.session_state:
     st.session_state.tutor = Tutor(
         LLM(),
         store_path=None,
         q_path=None,
-        pretrained_path="q_table.json",
+        pretrained_path=os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "q_table.json"
+        ),
         scheduler=sched,
         learn_online=True
     )
+
 
 
 st.session_state.tutor.scheduler = sched
