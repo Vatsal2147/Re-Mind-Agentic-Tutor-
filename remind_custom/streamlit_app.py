@@ -9,6 +9,7 @@ from env import GAPS
 from memory_model import GRADE_NAMES
 from dashboard import render_dashboard
 from ui import apply_theme
+from playground import render_playground
 
 st.set_page_config(
     page_title="Re-Mind 2.0",
@@ -39,6 +40,22 @@ with st.sidebar:
     )
 
     st.caption(f"Demo: 1 day = {DAY_SECONDS:g} seconds")
+    st.divider()
+
+    if st.button(
+    "🧪 How it works",
+    use_container_width=True
+    ):
+        st.session_state.show_playground = True
+    
+if st.session_state.get("show_playground", False):
+
+    if st.button("← Return to workspace"):
+        st.session_state.show_playground = False
+        st.rerun()
+
+    render_playground()
+    st.stop()
     
 if "tutor" not in st.session_state:
     os.makedirs("data", exist_ok=True)
