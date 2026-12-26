@@ -12,7 +12,7 @@ from ui import apply_theme
 from playground import render_playground
 
 st.set_page_config(
-    page_title="Re-Mind 2.0",
+    page_title="yaadHai?",
     page_icon="🧠",
     layout="wide"
 )
