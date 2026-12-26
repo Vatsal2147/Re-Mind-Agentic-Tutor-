@@ -11,38 +11,67 @@ from memory_model import FORGOT, HARD, EASY
 DAY_SECONDS = float(os.getenv("REMIND_DAY_SECONDS", 86400))
 
 
+
 class Tutor:
-    def __init__(self, llm, store_path = "memory.json", q_path = None, scheduler = "rl", learn_online = True):
+    def __init__(
+        self,
+        llm,
+        store_path="memory.json",
+        q_path=None,
+        scheduler="rl",
+        learn_online=True,
+        pretrained_path="q_table.json"
+    ):
         self.llm = llm
         self.store_path = store_path
         self.q_path = q_path
         self.scheduler = scheduler
         self.learn_online = learn_online
         self.items = self._load()
-        
+
         if self.q_path and os.path.exists(self.q_path):
-            self.agent = qlearning.QLearningAgent.load(self.q_path, epsilon=0.05)
-        else:
+            self.agent = qlearning.QLearningAgent.load(
+                self.q_path, epsilon=0.05
+            )
+
+        elif pretrained_path and os.path.exists(pretrained_path):
+            self.agent = qlearning.QLearningAgent.load(
+                pretrained_path, epsilon=0.05
+            )
+
+        elif pretrained_path is None:
             self.agent = qlearning.QLearningAgent(
-            env.N_STATES,
-            env.N_ACTIONS,
-            epsilon=0.1
-    )   
-    
+                env.N_STATES,
+                env.N_ACTIONS,
+                epsilon=0.1
+            )
+
+        else:
+            raise FileNotFoundError(
+                f"Pretrained Q-table not found: {pretrained_path}"
+            )
+
     def _load(self):
+        if not self.store_path:
+            return []
+
         if not os.path.exists(self.store_path):
             return []
+
         try:
             with open(self.store_path, "r") as f:
                 return json.load(f)
         except json.JSONDecodeError:
             return []
-    
+
     def save(self):
-        with open(self.store_path, "w") as f:
-            json.dump(self.items, f, indent = 2)
+        if self.store_path:
+            with open(self.store_path, "w") as f:
+                json.dump(self.items, f, indent=2)
+
         if self.q_path:
             self.agent.save(self.q_path)
+
             
     def choose_gap(self,item):
         streak, lastgrade = item["streak"], item["last_grade"]       
